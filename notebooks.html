@@ -415,6 +415,10 @@ document.write(`
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#taller-2-series-de-tiempo">Taller 2 - Series de tiempo</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exploracion-inicial-series-de-tiempo">Exploración inicial - Series de tiempo</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Primeras filas del dataset</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen-de-la-estructura-del-conjunto-de-datos">1. Resumen de la Estructura del Conjunto de Datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen-de-la-estructura-de-los-datos">Resumen de la Estructura de los Datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen-estadistico-descriptivo">Resumen Estadístico Descriptivo</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-de-los-valores-nulos">Análisis de los Valores Nulos</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Clasificación de N.A</a><ul class="nav section-nav flex-column">
@@ -2917,6 +2921,10 @@ dtype: object
 </div>
 </div>
 </div>
+</section>
+<section id="resumen-de-la-estructura-del-conjunto-de-datos">
+<h3>1. Resumen de la Estructura del Conjunto de Datos<a class="headerlink" href="#resumen-de-la-estructura-del-conjunto-de-datos" title="Link to this heading">#</a></h3>
+<p>El conjunto de datos contiene 731 observaciones (filas) y 9 variables (columnas). La variable <code class="docutils literal notranslate"><span class="pre">fecha</span></code> es de tipo <code class="docutils literal notranslate"><span class="pre">object</span></code> y las demás variables son de tipo <code class="docutils literal notranslate"><span class="pre">float64</span></code>, lo que indica que almacenan valores numéricos con decimales. La variable <code class="docutils literal notranslate"><span class="pre">lluvia_mm</span></code> no tiene valores nulos, lo que la hace una variable completa.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_st</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
@@ -3045,6 +3053,20 @@ dtype: object
 </table>
 </div></div></div>
 </div>
+</section>
+<section id="resumen-de-la-estructura-de-los-datos">
+<h3>Resumen de la Estructura de los Datos<a class="headerlink" href="#resumen-de-la-estructura-de-los-datos" title="Link to this heading">#</a></h3>
+<p>El conjunto de datos contiene 731 observaciones y 9 variables. La variable <code class="docutils literal notranslate"><span class="pre">fecha</span></code> es de tipo <code class="docutils literal notranslate"><span class="pre">object</span></code>, mientras que las otras 8 variables son numéricas (<code class="docutils literal notranslate"><span class="pre">float64</span></code>). La variable <code class="docutils literal notranslate"><span class="pre">lluvia_mm</span></code> no tiene datos faltantes.</p>
+</section>
+<section id="resumen-estadistico-descriptivo">
+<h3>Resumen Estadístico Descriptivo<a class="headerlink" href="#resumen-estadistico-descriptivo" title="Link to this heading">#</a></h3>
+<p>La tabla de resumen estadístico (<code class="docutils literal notranslate"><span class="pre">describe()</span></code>) proporciona una visión general de la distribución de los datos.</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">count</span></code></strong>: Muestra el número de valores no nulos, lo que confirma los datos faltantes en seis variables.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">mean</span></code></strong>: Proporciona el promedio de los valores para cada variable. Por ejemplo, la temperatura promedio es de 18.00 grados.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">std</span></code></strong>: Muestra la variabilidad de los datos. Variables como <code class="docutils literal notranslate"><span class="pre">ventas</span></code> tienen un <code class="docutils literal notranslate"><span class="pre">std</span></code> alto, lo que indica una mayor dispersión.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">min</span></code> y <code class="docutils literal notranslate"><span class="pre">max</span></code></strong>: Indican el rango de valores para cada variable. Por ejemplo, las <code class="docutils literal notranslate"><span class="pre">ventas</span></code> varían de 464.90 a 642.70.</p></li>
+</ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">total</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_st</span><span class="p">)</span>
@@ -3103,6 +3125,15 @@ sensor_B        96           13.13
 </div>
 </div>
 </section>
+<section id="analisis-de-los-valores-nulos">
+<h3>Análisis de los Valores Nulos<a class="headerlink" href="#analisis-de-los-valores-nulos" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ventas</span></code></strong> y <strong><code class="docutils literal notranslate"><span class="pre">sensor_A</span></code></strong> tienen la mayor cantidad de valores nulos, con un 19.84% y 16.28% respectivamente. Esto significa que casi uno de cada cinco registros de ventas está incompleto.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">humedad</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">temperatura</span></code></strong>, y <strong><code class="docutils literal notranslate"><span class="pre">sensor_B</span></code></strong> también tienen un porcentaje significativo de valores nulos, entre el 13% y el 16%.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">precio</span></code></strong> y <strong><code class="docutils literal notranslate"><span class="pre">energia_kwh</span></code></strong> tienen el menor porcentaje, alrededor del 8% al 10%.</p></li>
+<li><p>Las variables <strong><code class="docutils literal notranslate"><span class="pre">fecha</span></code></strong> y <strong><code class="docutils literal notranslate"><span class="pre">lluvia_mm</span></code></strong> no tienen valores nulos, lo que las hace variables completas.</p></li>
+</ul>
+</section>
 </section>
 <section id="id2">
 <h2>Clasificación de N.A<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
@@ -3127,7 +3158,7 @@ sensor_B        96           13.13
 <h3>1. Temperatura y Humedad<a class="headerlink" href="#temperatura-y-humedad" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><strong>Clasificación: MNAR</strong> (Missing Not At Random) o <strong>MAR</strong> (Missing At Random)</p></li>
-<li><p><strong>Justificación:</strong> Es probable que los datos de temperatura y humedad falten por una razón específica y no aleatoria. Por ejemplo, es posible que el equipo de medición (sensor) fallara o se desconectara durante eventos extremos de temperatura o humedad. Si los datos faltan debido a la falla del sensor que se dañó por las condiciones climáticas extremas, se clasificaría como <strong>MNAR</strong>. Por otro lado, si la falta de datos de un sensor depende de la lectura de otro sensor (por ejemplo, el sensor A falla si el sensor B supera un umbral), entonces sería <strong>MAR</strong>. La clasificación <strong>MNAR</strong> es más probable, ya que la ausencia de datos podría depender del valor extremo que no se registró.</p></li>
+<li><p><strong>Justificación:</strong> Es probable que los datos de temperatura y humedad falten por una razón específica y no aleatoria. Por ejemplo, es posible que el equipo de medición (sensor) fallara o se desconectara durante eventos extremos de temperatura o humedad. Si los datos faltan debido a la falla del sensor que se dañó por las condiciones climáticas extremas, se clasificaría como <strong>MNAR</strong>. Por otro lado, si la falta de datos de un sensor depende de la lectura de otro sensor (por ejemplo, el sensor A falla si el sensor B supera un umbral), entonces sería <strong>MAR</strong>.</p></li>
 </ul>
 </section>
 <section id="precio-y-ventas">
@@ -3199,17 +3230,13 @@ sensor_B        96           13.13
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">plotly.subplots</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_subplots</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-
-<span class="c1"># Asegúrate de que la columna &#39;fecha&#39; esté en formato de fecha y sea el índice</span>
 <span class="n">df_st</span><span class="p">[</span><span class="s1">&#39;fecha&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df_st</span><span class="p">[</span><span class="s1">&#39;fecha&#39;</span><span class="p">])</span>
 <span class="n">df_st</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">&#39;fecha&#39;</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="n">variables_a_imputar</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;temperatura&#39;</span><span class="p">,</span> <span class="s1">&#39;humedad&#39;</span><span class="p">,</span> <span class="s1">&#39;precio&#39;</span><span class="p">,</span> <span class="s1">&#39;ventas&#39;</span><span class="p">,</span> <span class="s1">&#39;energia_kwh&#39;</span><span class="p">,</span> <span class="s1">&#39;sensor_A&#39;</span><span class="p">,</span> <span class="s1">&#39;sensor_B&#39;</span><span class="p">]</span>
 
-<span class="c1"># Crear una copia del DataFrame para no modificar el original</span>
 <span class="n">df_imputado</span> <span class="o">=</span> <span class="n">df_st</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
-<span class="c1"># Aplicar forward fill a las variables seleccionadas</span>
 <span class="n">df_imputado</span><span class="p">[</span><span class="n">variables_a_imputar</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_imputado</span><span class="p">[</span><span class="n">variables_a_imputar</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;ffill&#39;</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Valores nulos después de la imputación con Forward Fill:&quot;</span><span class="p">)</span>
@@ -3229,7 +3256,7 @@ sensor_B       0
 dtype: int64
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C:\Users\johan\AppData\Local\Temp\ipykernel_2988\2652831078.py:15: FutureWarning: DataFrame.fillna with &#39;method&#39; is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C:\Users\johan\AppData\Local\Temp\ipykernel_29572\2650396532.py:11: FutureWarning: DataFrame.fillna with &#39;method&#39; is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
   df_imputado[variables_a_imputar] = df_imputado[variables_a_imputar].fillna(method=&#39;ffill&#39;)
 </pre></div>
 </div>
@@ -3300,7 +3327,7 @@ sensor_B       0
 dtype: int64
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C:\Users\johan\AppData\Local\Temp\ipykernel_2988\3187860280.py:9: FutureWarning:
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C:\Users\johan\AppData\Local\Temp\ipykernel_29572\3187860280.py:9: FutureWarning:
 
 DataFrame.fillna with &#39;method&#39; is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
 </pre></div>
@@ -3453,11 +3480,11 @@ sensor_B       0
 dtype: int64
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C:\Users\johan\AppData\Local\Temp\ipykernel_2988\156945638.py:7: FutureWarning:
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C:\Users\johan\AppData\Local\Temp\ipykernel_29572\156945638.py:7: FutureWarning:
 
 DataFrame.fillna with &#39;method&#39; is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
 
-C:\Users\johan\AppData\Local\Temp\ipykernel_2988\156945638.py:9: FutureWarning:
+C:\Users\johan\AppData\Local\Temp\ipykernel_29572\156945638.py:9: FutureWarning:
 
 DataFrame.fillna with &#39;method&#39; is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
 </pre></div>
@@ -3563,6 +3590,10 @@ DataFrame.fillna with &#39;method&#39; is deprecated and will raise in a future 
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#taller-2-series-de-tiempo">Taller 2 - Series de tiempo</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exploracion-inicial-series-de-tiempo">Exploración inicial - Series de tiempo</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Primeras filas del dataset</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen-de-la-estructura-del-conjunto-de-datos">1. Resumen de la Estructura del Conjunto de Datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen-de-la-estructura-de-los-datos">Resumen de la Estructura de los Datos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen-estadistico-descriptivo">Resumen Estadístico Descriptivo</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-de-los-valores-nulos">Análisis de los Valores Nulos</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Clasificación de N.A</a><ul class="nav section-nav flex-column">
