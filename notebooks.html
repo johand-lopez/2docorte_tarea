@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -412,7 +412,38 @@ document.write(`
 </li>
 </ul>
 </li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#taller-2-series-de-tiempo">Taller 2 - Series de tiempo</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#taller-2-series-de-tiempo">Taller 2 - Series de tiempo</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exploracion-inicial-series-de-tiempo">Exploración inicial - Series de tiempo</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Primeras filas del dataset</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Clasificación de N.A</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#temperatura-y-humedad">1. Temperatura y Humedad</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#precio-y-ventas">2. Precio y Ventas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#energia-kwh-sensor-a-y-sensor-b">3. Energía_kWh, sensor_A y sensor_B</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metodos-de-imputacion-para-series-de-tiempo-investigacion">Metodos de imputación para series de tiempo - Investigación</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#imputacion-por-forward-fill-y-backward-fill">Imputación por Forward Fill y Backward Fill</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#forward-fill-o-locf">1. Forward Fill (o LOCF)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#backward-fill-o-nocb">2. Backward Fill (o NOCB)</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#imputacion-por-interpolacion">Imputación por Interpolación</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#interpolacion-lineal">1. Interpolación Lineal</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#otros-tipos-de-interpolacion">2. Otros tipos de Interpolación</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aplicacion-de-metodos-de-imputacion">Aplicación de metodos de imputación</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-los-resultados">Interpretación de los Resultados</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-la-imputacion-con-interpolacion-lineal">Interpretación de la Imputación con Interpolación Lineal</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion-general">Conclusión General</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 
             </nav>
@@ -2646,6 +2677,798 @@ La imputación hot-deck para <code class="docutils literal notranslate"><span cl
 </section>
 <section class="tex2jax_ignore mathjax_ignore" id="taller-2-series-de-tiempo">
 <h1>Taller 2 - Series de tiempo<a class="headerlink" href="#taller-2-series-de-tiempo" title="Link to this heading">#</a></h1>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">url2</span> <span class="o">=</span> <span class="s2">&quot;https://raw.githubusercontent.com/Kalbam/Datos/refs/heads/main/ts_imputacion_multivariada_masNA.csv&quot;</span>
+<span class="n">df_st</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">url2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="exploracion-inicial-series-de-tiempo">
+<h2>Exploración inicial - Series de tiempo<a class="headerlink" href="#exploracion-inicial-series-de-tiempo" title="Link to this heading">#</a></h2>
+<section id="id1">
+<h3>Primeras filas del dataset<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_st</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>fecha</th>
+      <th>temperatura</th>
+      <th>humedad</th>
+      <th>lluvia_mm</th>
+      <th>precio</th>
+      <th>ventas</th>
+      <th>energia_kwh</th>
+      <th>sensor_A</th>
+      <th>sensor_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>2023-01-01</td>
+      <td>NaN</td>
+      <td>60.67</td>
+      <td>0.00</td>
+      <td>99.68</td>
+      <td>527.2</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>51.647</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2023-01-02</td>
+      <td>NaN</td>
+      <td>48.96</td>
+      <td>0.00</td>
+      <td>100.50</td>
+      <td>493.7</td>
+      <td>120.04</td>
+      <td>50.476</td>
+      <td>48.778</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2023-01-03</td>
+      <td>NaN</td>
+      <td>48.73</td>
+      <td>0.00</td>
+      <td>100.86</td>
+      <td>487.7</td>
+      <td>119.11</td>
+      <td>52.349</td>
+      <td>48.953</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2023-01-04</td>
+      <td>NaN</td>
+      <td>57.13</td>
+      <td>0.00</td>
+      <td>101.74</td>
+      <td>512.8</td>
+      <td>120.71</td>
+      <td>NaN</td>
+      <td>49.383</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>2023-01-05</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.79</td>
+      <td>101.77</td>
+      <td>477.4</td>
+      <td>119.39</td>
+      <td>NaN</td>
+      <td>46.964</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_st</span><span class="o">.</span><span class="n">tail</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>fecha</th>
+      <th>temperatura</th>
+      <th>humedad</th>
+      <th>lluvia_mm</th>
+      <th>precio</th>
+      <th>ventas</th>
+      <th>energia_kwh</th>
+      <th>sensor_A</th>
+      <th>sensor_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>726</th>
+      <td>2024-12-27</td>
+      <td>22.42</td>
+      <td>NaN</td>
+      <td>0.00</td>
+      <td>109.78</td>
+      <td>584.7</td>
+      <td>155.87</td>
+      <td>58.668</td>
+      <td>56.905</td>
+    </tr>
+    <tr>
+      <th>727</th>
+      <td>2024-12-28</td>
+      <td>18.58</td>
+      <td>NaN</td>
+      <td>0.00</td>
+      <td>110.42</td>
+      <td>579.7</td>
+      <td>159.93</td>
+      <td>58.839</td>
+      <td>58.212</td>
+    </tr>
+    <tr>
+      <th>728</th>
+      <td>2024-12-29</td>
+      <td>17.39</td>
+      <td>NaN</td>
+      <td>3.22</td>
+      <td>NaN</td>
+      <td>552.8</td>
+      <td>160.03</td>
+      <td>NaN</td>
+      <td>61.064</td>
+    </tr>
+    <tr>
+      <th>729</th>
+      <td>2024-12-30</td>
+      <td>20.27</td>
+      <td>NaN</td>
+      <td>0.05</td>
+      <td>109.93</td>
+      <td>590.8</td>
+      <td>154.21</td>
+      <td>59.731</td>
+      <td>60.774</td>
+    </tr>
+    <tr>
+      <th>730</th>
+      <td>2024-12-31</td>
+      <td>16.83</td>
+      <td>NaN</td>
+      <td>2.22</td>
+      <td>109.52</td>
+      <td>616.8</td>
+      <td>160.19</td>
+      <td>61.187</td>
+      <td>61.262</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Número de observaciones (filas):&quot;</span><span class="p">,</span> <span class="n">df_st</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Número de variables (columnas):&quot;</span><span class="p">,</span> <span class="n">df_st</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">df_st</span><span class="o">.</span><span class="n">dtypes</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Número de observaciones (filas): 731
+Número de variables (columnas): 9
+fecha           object
+temperatura    float64
+humedad        float64
+lluvia_mm      float64
+precio         float64
+ventas         float64
+energia_kwh    float64
+sensor_A       float64
+sensor_B       float64
+dtype: object
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_st</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>temperatura</th>
+      <th>humedad</th>
+      <th>lluvia_mm</th>
+      <th>precio</th>
+      <th>ventas</th>
+      <th>energia_kwh</th>
+      <th>sensor_A</th>
+      <th>sensor_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>624.000000</td>
+      <td>616.000000</td>
+      <td>731.000000</td>
+      <td>658.000000</td>
+      <td>586.000000</td>
+      <td>671.000000</td>
+      <td>612.000000</td>
+      <td>635.000000</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>18.004904</td>
+      <td>59.708506</td>
+      <td>1.754501</td>
+      <td>102.162264</td>
+      <td>544.198464</td>
+      <td>141.981297</td>
+      <td>54.918033</td>
+      <td>53.407631</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>6.639764</td>
+      <td>8.938622</td>
+      <td>1.719964</td>
+      <td>3.374867</td>
+      <td>34.067847</td>
+      <td>11.701740</td>
+      <td>3.288326</td>
+      <td>3.586204</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>4.330000</td>
+      <td>40.610000</td>
+      <td>0.000000</td>
+      <td>94.830000</td>
+      <td>464.900000</td>
+      <td>117.940000</td>
+      <td>46.864000</td>
+      <td>45.033000</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>11.897500</td>
+      <td>51.695000</td>
+      <td>0.000000</td>
+      <td>99.670000</td>
+      <td>517.500000</td>
+      <td>131.500000</td>
+      <td>52.488750</td>
+      <td>50.588500</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>18.070000</td>
+      <td>59.665000</td>
+      <td>1.410000</td>
+      <td>101.975000</td>
+      <td>545.100000</td>
+      <td>141.920000</td>
+      <td>54.953000</td>
+      <td>53.424000</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>24.215000</td>
+      <td>67.520000</td>
+      <td>2.900000</td>
+      <td>104.372500</td>
+      <td>571.050000</td>
+      <td>151.335000</td>
+      <td>57.345250</td>
+      <td>56.113000</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>30.160000</td>
+      <td>77.100000</td>
+      <td>7.650000</td>
+      <td>111.310000</td>
+      <td>642.700000</td>
+      <td>165.080000</td>
+      <td>62.362000</td>
+      <td>61.743000</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">total</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_st</span><span class="p">)</span>
+<span class="n">null_counts</span> <span class="o">=</span> <span class="n">df_st</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">null_percent</span> <span class="o">=</span> <span class="p">(</span><span class="n">null_counts</span> <span class="o">/</span> <span class="n">total</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+
+
+<span class="n">missing_summary_2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">&quot;Nulos&quot;</span><span class="p">:</span> <span class="n">null_counts</span><span class="p">,</span>
+    <span class="s2">&quot;Porcentaje (%)&quot;</span><span class="p">:</span> <span class="n">null_percent</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="p">})</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== Resumen de valores nulos ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">missing_summary_2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== Resumen de valores nulos ===
+             Nulos  Porcentaje (%)
+fecha            0            0.00
+temperatura    107           14.64
+humedad        115           15.73
+lluvia_mm        0            0.00
+precio          73            9.99
+ventas         145           19.84
+energia_kwh     60            8.21
+sensor_A       119           16.28
+sensor_B        96           13.13
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">missing_vars_2</span> <span class="o">=</span> <span class="n">missing_summary_2</span><span class="p">[</span><span class="n">missing_summary_2</span><span class="p">[</span><span class="s2">&quot;Nulos&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">bars</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">missing_vars_2</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">missing_vars_2</span><span class="p">[</span><span class="s2">&quot;Porcentaje (%)&quot;</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Porcentaje de Nulos por Variable&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Porcentaje (%)&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Variables&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">bar</span> <span class="ow">in</span> <span class="n">bars</span><span class="o">.</span><span class="n">patches</span><span class="p">:</span>
+    <span class="n">yval</span> <span class="o">=</span> <span class="n">bar</span><span class="o">.</span><span class="n">get_height</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">bar</span><span class="o">.</span><span class="n">get_x</span><span class="p">()</span> <span class="o">+</span> <span class="n">bar</span><span class="o">.</span><span class="n">get_width</span><span class="p">()</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">yval</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">yval</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">%&#39;</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s1">&#39;center&#39;</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">&#39;bottom&#39;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/7da7196e64721244c3b077a41e70718285aebea0fcd66dca817d25fe992d93f2.png" src="_images/7da7196e64721244c3b077a41e70718285aebea0fcd66dca817d25fe992d93f2.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="id2">
+<h2>Clasificación de N.A<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Tipo de ausencia de datos</strong></p>
+<ul>
+<li><p>MCAR (<em>Missing Completely At Random</em>): los valores faltan completamente al azar.</p></li>
+<li><p>MAR (<em>Missing At Random</em>): los valores faltan en función de otras variables observadas.</p></li>
+<li><p>MNAR (<em>Missing Not At Random</em>): los valores faltan de forma sistemática y dependen del valor no observado.</p></li>
+</ul>
+</li>
+<li><p><strong>Casos en los que NO es recomendable imputar</strong></p>
+<ul>
+<li><p>Cuando el porcentaje de datos faltantes es <strong>muy alto</strong> (&gt; 40–50%). En estos casos la imputación introduce demasiado sesgo.</p></li>
+<li><p>Cuando los datos son <strong>MNAR</strong> (faltan de manera no aleatoria y dependen del valor en sí). La imputación clásica puede distorsionar los resultados.</p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<p><strong>Clasificación del tipo de ausencia de datos</strong></p>
+<section id="temperatura-y-humedad">
+<h3>1. Temperatura y Humedad<a class="headerlink" href="#temperatura-y-humedad" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Clasificación: MNAR</strong> (Missing Not At Random) o <strong>MAR</strong> (Missing At Random)</p></li>
+<li><p><strong>Justificación:</strong> Es probable que los datos de temperatura y humedad falten por una razón específica y no aleatoria. Por ejemplo, es posible que el equipo de medición (sensor) fallara o se desconectara durante eventos extremos de temperatura o humedad. Si los datos faltan debido a la falla del sensor que se dañó por las condiciones climáticas extremas, se clasificaría como <strong>MNAR</strong>. Por otro lado, si la falta de datos de un sensor depende de la lectura de otro sensor (por ejemplo, el sensor A falla si el sensor B supera un umbral), entonces sería <strong>MAR</strong>. La clasificación <strong>MNAR</strong> es más probable, ya que la ausencia de datos podría depender del valor extremo que no se registró.</p></li>
+</ul>
+</section>
+<section id="precio-y-ventas">
+<h3>2. Precio y Ventas<a class="headerlink" href="#precio-y-ventas" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Clasificación: MAR</strong> (Missing At Random)</p></li>
+<li><p><strong>Justificación:</strong> En los datos de ventas y precios, es probable que los valores faltantes no sean completamente aleatorios, pero que dependan de otras variables que sí están presentes. Por ejemplo, es posible que no se registren datos de ventas y precios en días festivos o fines de semana, o en días en los que no hubo ventas. La ausencia de datos podría estar relacionada con variables como <strong>‘fecha’</strong> o <strong>‘lluvia_mm’</strong>. En este caso, la falta de datos está relacionada con otras variables observadas. Sin un conocimiento más profundo de las reglas del negocio o de la recopilación de datos, <strong>MAR</strong> es la hipótesis más probable. También podría ser <strong>MNAR</strong> si los precios no se registran cuando son muy altos para evitar mostrar los precios de productos de lujo, lo cual es menos probable.</p></li>
+</ul>
+</section>
+<section id="energia-kwh-sensor-a-y-sensor-b">
+<h3>3. Energía_kWh, sensor_A y sensor_B<a class="headerlink" href="#energia-kwh-sensor-a-y-sensor-b" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Clasificación: MNAR</strong> (Missing Not At Random) o <strong>MAR</strong> (Missing At Random)</p></li>
+<li><p><strong>Justificación:</strong> Al igual que con la temperatura y la humedad, los datos faltantes de los sensores (A y B) y del consumo de energía (<strong>‘energia_kwh’</strong>) probablemente están relacionados con fallas de equipo o condiciones que causaron la falla en la medición. Si un sensor de energía o un sensor ambiental (A o B) falla, la razón podría ser que el valor que no se registró era demasiado alto, demasiado bajo, o que la propia falla es el valor que falta. Por ejemplo, el sensor A podría fallar cuando la temperatura supera un umbral, o el sensor B podría fallar cuando la humedad es muy alta. Esto sería <strong>MNAR</strong>. Sin embargo, si la falla de un sensor depende de la lectura del otro (por ejemplo, el sensor B falla cuando el sensor A excede un valor), sería <strong>MAR</strong>.</p></li>
+</ul>
+</section>
+</section>
+<section id="metodos-de-imputacion-para-series-de-tiempo-investigacion">
+<h2>Metodos de imputación para series de tiempo - Investigación<a class="headerlink" href="#metodos-de-imputacion-para-series-de-tiempo-investigacion" title="Link to this heading">#</a></h2>
+<section id="imputacion-por-forward-fill-y-backward-fill">
+<h3>Imputación por Forward Fill y Backward Fill<a class="headerlink" href="#imputacion-por-forward-fill-y-backward-fill" title="Link to this heading">#</a></h3>
+<p>Estos dos métodos son enfoques simples y directos, muy comunes para series de tiempo, ya que aprovechan la naturaleza secuencial de los datos.</p>
+<section id="forward-fill-o-locf">
+<h4>1. Forward Fill (o LOCF)<a class="headerlink" href="#forward-fill-o-locf" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p><strong>¿Qué es?</strong> El método de <strong>Forward Fill</strong> (relleno hacia adelante), también conocido como <strong>Last Observation Carried Forward (LOCF)</strong>, imputa un valor faltante en una serie de tiempo con el <strong>último valor válido observado</strong> que le precede.</p></li>
+<li><p><strong>¿Cuándo usarlo?</strong> Es útil cuando la variable tiende a mantenerse constante por un período de tiempo. Por ejemplo, en los registros de inventario que solo se actualizan cuando hay un cambio, o en datos financieros donde un precio no cambia hasta que se realiza una nueva transacción.</p></li>
+<li><p><strong>Desventajas:</strong> Este método puede no ser apropiado si los datos cambian rápidamente o si los valores faltantes son parte de una tendencia o patrón estacional. Puede introducir un sesgo si hay una brecha grande de datos, ya que asume que el valor anterior es el correcto para todo el periodo faltante.</p></li>
+</ul>
+</section>
+<section id="backward-fill-o-nocb">
+<h4>2. Backward Fill (o NOCB)<a class="headerlink" href="#backward-fill-o-nocb" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p><strong>¿Qué es?</strong> El método de <strong>Backward Fill</strong> (relleno hacia atrás), también conocido como <strong>Next Observation Carried Backward (NOCB)</strong>, es el opuesto de Forward Fill. Imputa un valor faltante con el <strong>primer valor válido observado</strong> que le sigue.</p></li>
+<li><p><strong>¿Cuándo usarlo?</strong> Es útil en situaciones en las que se sabe que el valor faltante es el mismo que el valor que vendrá a continuación. Un ejemplo podría ser un registro de transacciones que solo se marca al final del día.</p></li>
+<li><p><strong>Desventajas:</strong> Puede no ser apropiado si la serie de tiempo tiene una tendencia fuerte, ya que utiliza información futura para rellenar un punto en el pasado. Esto podría sesgar el análisis.</p></li>
+</ul>
+</section>
+</section>
+<section id="imputacion-por-interpolacion">
+<h3>Imputación por Interpolación<a class="headerlink" href="#imputacion-por-interpolacion" title="Link to this heading">#</a></h3>
+<p>La interpolación es un método más sofisticado que el simple llenado hacia adelante o hacia atrás, ya que estima el valor faltante basándose en los valores que lo rodean.</p>
+<section id="interpolacion-lineal">
+<h4>1. Interpolación Lineal<a class="headerlink" href="#interpolacion-lineal" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p><strong>¿Qué es?</strong> La <strong>interpolación lineal</strong> estima el valor faltante dibujando una línea recta entre los puntos de datos válidos que lo rodean, uno antes y uno después. La imputación es el punto en la línea recta que corresponde a la posición del valor faltante.</p></li>
+<li><p><strong>¿Cómo funciona?</strong> Si tienes los puntos <span class="math notranslate nohighlight">\((x_1, y_1)\)</span> y <span class="math notranslate nohighlight">\((x_2, y_2)\)</span> y necesitas estimar el valor <span class="math notranslate nohighlight">\(y\)</span> en el punto <span class="math notranslate nohighlight">\(x\)</span> que está entre <span class="math notranslate nohighlight">\(x_1\)</span> y <span class="math notranslate nohighlight">\(x_2\)</span>, se utiliza la siguiente fórmula:
+<span class="math notranslate nohighlight">\(y = y_1 + (x - x_1) * \frac{(y_2 - y_1)}{(x_2 - x_1)}\)</span></p></li>
+<li><p><strong>¿Cuándo usarla?</strong> Es ideal para series de tiempo que tienen una <strong>tendencia constante</strong> o que cambian de manera predecible y lineal entre observaciones. Es una buena opción cuando las brechas de datos son pequeñas.</p></li>
+<li><p><strong>Desventajas:</strong> No es adecuada para series con estacionalidad, volatilidad o tendencias no lineales, ya que el modelo lineal no captura esa complejidad.</p></li>
+</ul>
+</section>
+<section id="otros-tipos-de-interpolacion">
+<h4>2. Otros tipos de Interpolación<a class="headerlink" href="#otros-tipos-de-interpolacion" title="Link to this heading">#</a></h4>
+<p>Existen otros métodos de interpolación que se pueden usar para capturar patrones más complejos en las series de tiempo, como:</p>
+<ul class="simple">
+<li><p><strong>Interpolación por Spline Cúbico:</strong> Utiliza funciones polinomiales de tercer grado para crear una curva suave que pasa por los puntos de datos, lo que es útil para series con patrones curvos o no lineales.</p></li>
+<li><p><strong>Interpolación Polinomial:</strong> Utiliza polinomios para ajustar una curva a los datos, lo que permite una mayor flexibilidad que la interpolación lineal, pero puede ser propenso al sobreajuste si el grado del polinomio es muy alto.</p></li>
+<li><p><strong>Interpolación por Estacionalidad:</strong> Si la serie de tiempo tiene un patrón estacional conocido, se pueden utilizar métodos de interpolación que consideren este patrón. Por ejemplo, en datos con un ciclo diario, se podría imputar un valor faltante en función del promedio de los valores de días anteriores en la misma hora.</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="aplicacion-de-metodos-de-imputacion">
+<h2>Aplicación de metodos de imputación<a class="headerlink" href="#aplicacion-de-metodos-de-imputacion" title="Link to this heading">#</a></h2>
+<p><strong>Forward Fill</strong></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">plotly.subplots</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_subplots</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># Asegúrate de que la columna &#39;fecha&#39; esté en formato de fecha y sea el índice</span>
+<span class="n">df_st</span><span class="p">[</span><span class="s1">&#39;fecha&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df_st</span><span class="p">[</span><span class="s1">&#39;fecha&#39;</span><span class="p">])</span>
+<span class="n">df_st</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">&#39;fecha&#39;</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">variables_a_imputar</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;temperatura&#39;</span><span class="p">,</span> <span class="s1">&#39;humedad&#39;</span><span class="p">,</span> <span class="s1">&#39;precio&#39;</span><span class="p">,</span> <span class="s1">&#39;ventas&#39;</span><span class="p">,</span> <span class="s1">&#39;energia_kwh&#39;</span><span class="p">,</span> <span class="s1">&#39;sensor_A&#39;</span><span class="p">,</span> <span class="s1">&#39;sensor_B&#39;</span><span class="p">]</span>
+
+<span class="c1"># Crear una copia del DataFrame para no modificar el original</span>
+<span class="n">df_imputado</span> <span class="o">=</span> <span class="n">df_st</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="c1"># Aplicar forward fill a las variables seleccionadas</span>
+<span class="n">df_imputado</span><span class="p">[</span><span class="n">variables_a_imputar</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_imputado</span><span class="p">[</span><span class="n">variables_a_imputar</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;ffill&#39;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Valores nulos después de la imputación con Forward Fill:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_imputado</span><span class="p">[</span><span class="n">variables_a_imputar</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Valores nulos después de la imputación con Forward Fill:
+temperatura    7
+humedad        0
+precio         0
+ventas         0
+energia_kwh    1
+sensor_A       1
+sensor_B       0
+dtype: int64
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C:\Users\johan\AppData\Local\Temp\ipykernel_2988\2652831078.py:15: FutureWarning: DataFrame.fillna with &#39;method&#39; is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  df_imputado[variables_a_imputar] = df_imputado[variables_a_imputar].fillna(method=&#39;ffill&#39;)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">make_subplots</span><span class="p">(</span><span class="n">rows</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">variables_a_imputar</span><span class="p">),</span> <span class="n">cols</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                    <span class="n">subplot_titles</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1"> (Original)&#39;</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">variables_a_imputar</span><span class="p">]</span> <span class="o">+</span>
+                                   <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1"> (Imputado)&#39;</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">variables_a_imputar</span><span class="p">],</span>
+                    <span class="n">horizontal_spacing</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">vertical_spacing</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+                    <span class="n">shared_xaxes</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">var</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">variables_a_imputar</span><span class="p">):</span>
+
+    <span class="n">fig</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span><span class="n">go</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">df_st</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">df_st</span><span class="p">[</span><span class="n">var</span><span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;lines&#39;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Original: </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
+                  <span class="n">row</span><span class="o">=</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="n">fig</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span><span class="n">go</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">df_imputado</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">df_imputado</span><span class="p">[</span><span class="n">var</span><span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;lines&#39;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Imputado: </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
+                  <span class="n">row</span><span class="o">=</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">400</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">variables_a_imputar</span><span class="p">),</span> <span class="n">showlegend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                  <span class="n">title_text</span><span class="o">=</span><span class="s2">&quot;Comparación de Series de Tiempo: Original vs. Imputada con Forward Fill&quot;</span><span class="p">,</span>
+                  <span class="n">template</span><span class="o">=</span><span class="s1">&#39;plotly_white&#39;</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+</div>
+</div>
+<section id="interpretacion-de-los-resultados">
+<h3>Interpretación de los Resultados<a class="headerlink" href="#interpretacion-de-los-resultados" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">humedad</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">precio</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">ventas</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">sensor_B</span></code></strong>: El valor es <code class="docutils literal notranslate"><span class="pre">0</span></code>. Esto indica que todos los valores nulos en estas variables han sido exitosamente imputados. No quedaron valores nulos, lo que sugiere que no había nulos al principio de la serie o que el método funcionó correctamente en todas las brechas.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">temperatura</span></code></strong>: El valor es <code class="docutils literal notranslate"><span class="pre">7</span></code>. Esto significa que, después de aplicar <code class="docutils literal notranslate"><span class="pre">ffill</span></code>, aún quedan <strong>7 valores nulos</strong> en la columna de <code class="docutils literal notranslate"><span class="pre">temperatura</span></code>. Esto ocurre porque los primeros siete registros de la serie de tiempo para <code class="docutils literal notranslate"><span class="pre">temperatura</span></code> eran nulos, y el método <code class="docutils literal notranslate"><span class="pre">ffill</span></code> no tiene un valor anterior con el cual rellenarlos.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">energia_kwh</span></code></strong>: El valor es <code class="docutils literal notranslate"><span class="pre">1</span></code>. Similar a <code class="docutils literal notranslate"><span class="pre">temperatura</span></code>, esto indica que el primer valor de la serie para <code class="docutils literal notranslate"><span class="pre">energia_kwh</span></code> era nulo, y no pudo ser imputado por <code class="docutils literal notranslate"><span class="pre">ffill</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">sensor_A</span></code></strong>: El valor es <code class="docutils literal notranslate"><span class="pre">1</span></code>. Esto significa que el primer valor de la serie para <code class="docutils literal notranslate"><span class="pre">sensor_A</span></code> también era nulo y no pudo ser rellenado por el método.</p></li>
+</ul>
+<p><strong>Backward Fill</strong></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">plotly.subplots</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_subplots</span>
+
+<span class="n">variables_a_imputar</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;temperatura&#39;</span><span class="p">,</span> <span class="s1">&#39;humedad&#39;</span><span class="p">,</span> <span class="s1">&#39;precio&#39;</span><span class="p">,</span> <span class="s1">&#39;ventas&#39;</span><span class="p">,</span> <span class="s1">&#39;energia_kwh&#39;</span><span class="p">,</span> <span class="s1">&#39;sensor_A&#39;</span><span class="p">,</span> <span class="s1">&#39;sensor_B&#39;</span><span class="p">]</span>
+
+<span class="n">df_bfill</span> <span class="o">=</span> <span class="n">df_st</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="n">df_bfill</span><span class="p">[</span><span class="n">variables_a_imputar</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_bfill</span><span class="p">[</span><span class="n">variables_a_imputar</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;bfill&#39;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Resumen de valores nulos después de la imputación con Backward Fill:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_bfill</span><span class="p">[</span><span class="n">variables_a_imputar</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Resumen de valores nulos después de la imputación con Backward Fill:
+temperatura    0
+humedad        7
+precio         0
+ventas         0
+energia_kwh    0
+sensor_A       0
+sensor_B       0
+dtype: int64
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C:\Users\johan\AppData\Local\Temp\ipykernel_2988\3187860280.py:9: FutureWarning:
+
+DataFrame.fillna with &#39;method&#39; is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">make_subplots</span><span class="p">(</span><span class="n">rows</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">variables_a_imputar</span><span class="p">),</span> <span class="n">cols</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                    <span class="n">subplot_titles</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1"> (Original)&#39;</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">variables_a_imputar</span><span class="p">]</span> <span class="o">+</span>
+                                   <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1"> (Imputado)&#39;</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">variables_a_imputar</span><span class="p">],</span>
+                    <span class="n">horizontal_spacing</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">vertical_spacing</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+                    <span class="n">shared_xaxes</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">var</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">variables_a_imputar</span><span class="p">):</span>
+
+    <span class="n">fig</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span><span class="n">go</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">df_st</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">df_st</span><span class="p">[</span><span class="n">var</span><span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;lines&#39;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Original: </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
+                  <span class="n">row</span><span class="o">=</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+
+    <span class="n">fig</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span><span class="n">go</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">df_bfill</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">df_bfill</span><span class="p">[</span><span class="n">var</span><span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;lines&#39;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Imputado: </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
+                  <span class="n">row</span><span class="o">=</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">400</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">variables_a_imputar</span><span class="p">),</span> <span class="n">showlegend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                  <span class="n">title_text</span><span class="o">=</span><span class="s2">&quot;Comparación de Series de Tiempo: Original vs. Imputada con Backward Fill&quot;</span><span class="p">,</span>
+                  <span class="n">template</span><span class="o">=</span><span class="s1">&#39;plotly_white&#39;</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+</div>
+</div>
+<p><strong>Interpretación de los resultados</strong></p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">temperatura</span></code></strong>: La imputación fue completamente exitosa, ya que el recuento de nulos bajó de 107 a 0. Esto contrasta directamente con el <strong><code class="docutils literal notranslate"><span class="pre">Forward</span> <span class="pre">Fill</span></code></strong>, que dejó 7 nulos sin imputar. La razón es que los nulos que quedaron con <code class="docutils literal notranslate"><span class="pre">ffill</span></code> estaban al principio de la serie, y <strong><code class="docutils literal notranslate"><span class="pre">bfill</span></code></strong> es el método perfecto para rellenar esos valores iniciales.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">humedad</span></code></strong>: Después de la imputación, todavía quedan 7 valores nulos. Esto significa que <strong><code class="docutils literal notranslate"><span class="pre">bfill</span></code></strong> no pudo rellenar los últimos 7 puntos de datos. Esta es la limitación opuesta a la de <strong><code class="docutils literal notranslate"><span class="pre">ffill</span></code></strong>. Los nulos que se encuentran al final de la serie no tienen un valor posterior para rellenarlos, por lo que <strong><code class="docutils literal notranslate"><span class="pre">bfill</span></code></strong> no puede manejarlos.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">precio</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">ventas</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">energia_kwh</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">sensor_A</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">sensor_B</span></code></strong>: En todas estas variables, el recuento de nulos es 0, lo que indica una imputación 100% exitosa. En el caso de <code class="docutils literal notranslate"><span class="pre">energia_kwh</span></code> y <code class="docutils literal notranslate"><span class="pre">sensor_A</span></code>, que tenían un nulo inicial que no se imputó con <strong><code class="docutils literal notranslate"><span class="pre">ffill</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">bfill</span></code></strong> resolvió el problema. Esto demuestra que ambos métodos pueden ser igualmente efectivos cuando los nulos no están en los extremos de la serie, y que <strong><code class="docutils literal notranslate"><span class="pre">bfill</span></code></strong> es más adecuado para los nulos iniciales.</p></li>
+</ul>
+<p><strong>Análisis comparativo:</strong></p>
+<p>El método <strong>Backward Fill</strong> es muy efectivo para rellenar valores nulos al principio de una serie, un problema que <strong>Forward Fill</strong> no puede resolver. Por otro lado, <strong><code class="docutils literal notranslate"><span class="pre">bfill</span></code></strong> no es efectivo para los nulos al final de la serie, donde <strong><code class="docutils literal notranslate"><span class="pre">ffill</span></code></strong> sí lo sería.</p>
+<p><strong>Interpolación Lineal</strong></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">plotly.subplots</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_subplots</span>
+
+<span class="n">variables_a_imputar</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;temperatura&#39;</span><span class="p">,</span> <span class="s1">&#39;humedad&#39;</span><span class="p">,</span> <span class="s1">&#39;precio&#39;</span><span class="p">,</span> <span class="s1">&#39;ventas&#39;</span><span class="p">,</span> <span class="s1">&#39;energia_kwh&#39;</span><span class="p">,</span> <span class="s1">&#39;sensor_A&#39;</span><span class="p">,</span> <span class="s1">&#39;sensor_B&#39;</span><span class="p">]</span>
+
+<span class="n">df_interpolado</span> <span class="o">=</span> <span class="n">df_st</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="n">df_interpolado</span><span class="p">[</span><span class="n">variables_a_imputar</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_interpolado</span><span class="p">[</span><span class="n">variables_a_imputar</span><span class="p">]</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;linear&#39;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Resumen de valores nulos después de la imputación con Interpolación Lineal:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_interpolado</span><span class="p">[</span><span class="n">variables_a_imputar</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Resumen de valores nulos después de la imputación con Interpolación Lineal:
+temperatura    7
+humedad        0
+precio         0
+ventas         0
+energia_kwh    1
+sensor_A       1
+sensor_B       0
+dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">make_subplots</span><span class="p">(</span><span class="n">rows</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">variables_a_imputar</span><span class="p">),</span> <span class="n">cols</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                    <span class="n">subplot_titles</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1"> (Original)&#39;</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">variables_a_imputar</span><span class="p">]</span> <span class="o">+</span>
+                                   <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1"> (Imputado)&#39;</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">variables_a_imputar</span><span class="p">],</span>
+                    <span class="n">horizontal_spacing</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">vertical_spacing</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+                    <span class="n">shared_xaxes</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">var</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">variables_a_imputar</span><span class="p">):</span>
+
+    <span class="n">fig</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span><span class="n">go</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">df_st</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">df_st</span><span class="p">[</span><span class="n">var</span><span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;lines&#39;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Original: </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
+                  <span class="n">row</span><span class="o">=</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="n">fig</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span><span class="n">go</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">df_interpolado</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">df_interpolado</span><span class="p">[</span><span class="n">var</span><span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;lines&#39;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Imputado: </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
+                  <span class="n">row</span><span class="o">=</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">400</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">variables_a_imputar</span><span class="p">),</span> <span class="n">showlegend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                  <span class="n">title_text</span><span class="o">=</span><span class="s2">&quot;Comparación de Series de Tiempo: Original vs. Imputada con Interpolación Lineal&quot;</span><span class="p">,</span>
+                  <span class="n">template</span><span class="o">=</span><span class="s1">&#39;plotly_white&#39;</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+</div>
+</div>
+</section>
+<section id="interpretacion-de-la-imputacion-con-interpolacion-lineal">
+<h3>Interpretación de la Imputación con Interpolación Lineal<a class="headerlink" href="#interpretacion-de-la-imputacion-con-interpolacion-lineal" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">temperatura</span></code></strong> y <strong><code class="docutils literal notranslate"><span class="pre">humedad</span></code></strong>: Con la interpolación lineal, la variable <code class="docutils literal notranslate"><span class="pre">temperatura</span></code> todavía tiene <strong>7 valores nulos</strong>, mientras que <code class="docutils literal notranslate"><span class="pre">humedad</span></code> tiene <strong>0</strong>. Esto es similar a lo que vimos con <strong><code class="docutils literal notranslate"><span class="pre">ffill</span></code></strong>. Es muy probable que los 7 nulos de <code class="docutils literal notranslate"><span class="pre">temperatura</span></code> estén al principio de la serie, y sin un punto de datos válido que los preceda, el método no puede imputarlos. Por otro lado, <code class="docutils literal notranslate"><span class="pre">humedad</span></code> ha sido completamente imputada.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">precio</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">ventas</span></code></strong>, y <strong><code class="docutils literal notranslate"><span class="pre">sensor_B</span></code></strong>: Todas estas variables tienen <strong>0 valores nulos</strong> restantes. Esto significa que la interpolación lineal fue completamente exitosa al rellenar las brechas, ya que los nulos no se encontraban al comienzo o al final de la serie.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">energia_kwh</span></code></strong> y <strong><code class="docutils literal notranslate"><span class="pre">sensor_A</span></code></strong>: Ambas variables tienen <strong>1 valor nulo</strong> restante. Como en el caso de <code class="docutils literal notranslate"><span class="pre">temperatura</span></code>, esto indica que el primer punto de datos de la serie era nulo y la interpolación lineal no pudo rellenarlo.</p></li>
+</ul>
+<p><strong>Análisis comparativo:</strong></p>
+<p>La principal limitación de la <strong>interpolación lineal</strong> es similar a la de <strong><code class="docutils literal notranslate"><span class="pre">ffill</span></code></strong>: no puede imputar valores nulos si se encuentran al inicio o al final de la serie, ya que necesita valores válidos a ambos lados de la brecha.</p>
+<ul class="simple">
+<li><p><strong>Interpolación Lineal vs. Forward Fill/Backward Fill</strong>: La interpolación no mantiene el valor constante como lo hacen <strong><code class="docutils literal notranslate"><span class="pre">ffill</span></code></strong> y <strong><code class="docutils literal notranslate"><span class="pre">bfill</span></code></strong>. En su lugar, crea una línea suavizada. Visualmente, el resultado es a menudo más realista para datos que no se mantienen constantes, como la temperatura o la energía. Sin embargo, no es más “efectiva” en términos de cuántos nulos puede imputar; de hecho, comparte las mismas limitaciones en los extremos de la serie que <strong><code class="docutils literal notranslate"><span class="pre">ffill</span></code></strong>.</p></li>
+</ul>
+</section>
+<section id="conclusion-general">
+<h3>Conclusión General<a class="headerlink" href="#conclusion-general" title="Link to this heading">#</a></h3>
+<p>Ninguno de los métodos evaluados es una solución universal. Cada uno tiene un caso de uso óptimo:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ffill</span></code></strong> y <strong><code class="docutils literal notranslate"><span class="pre">bfill</span></code></strong> son ideales para datos donde se espera que los valores se mantengan constantes, como en el caso de lecturas de sensores o registros de estados.</p></li>
+<li><p>La <strong>interpolación lineal</strong> es preferible cuando los datos exhiben un cambio gradual y continuo, como la temperatura o la humedad.</p></li>
+</ul>
+<p>Para lograr una imputación completa que elimine todos los valores nulos en una serie de tiempo, lo mejor seria una estrategia combinada. La secuencia más común es aplicar <strong><code class="docutils literal notranslate"><span class="pre">ffill</span></code></strong> seguido de <strong><code class="docutils literal notranslate"><span class="pre">bfill</span></code></strong> para asegurar que todos los valores faltantes, tanto internos como en los extremos, sean imputados.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">variables_a_imputar</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;temperatura&#39;</span><span class="p">,</span> <span class="s1">&#39;humedad&#39;</span><span class="p">,</span> <span class="s1">&#39;precio&#39;</span><span class="p">,</span> <span class="s1">&#39;ventas&#39;</span><span class="p">,</span> <span class="s1">&#39;energia_kwh&#39;</span><span class="p">,</span> <span class="s1">&#39;sensor_A&#39;</span><span class="p">,</span> <span class="s1">&#39;sensor_B&#39;</span><span class="p">]</span>
+
+<span class="n">df_final_imputado</span> <span class="o">=</span> <span class="n">df_st</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="n">df_final_imputado</span><span class="p">[</span><span class="n">variables_a_imputar</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_final_imputado</span><span class="p">[</span><span class="n">variables_a_imputar</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;ffill&#39;</span><span class="p">)</span>
+
+<span class="n">df_final_imputado</span><span class="p">[</span><span class="n">variables_a_imputar</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_final_imputado</span><span class="p">[</span><span class="n">variables_a_imputar</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;bfill&#39;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Valores nulos después de la imputación combinada (ffill y bfill):&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_final_imputado</span><span class="p">[</span><span class="n">variables_a_imputar</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Valores nulos después de la imputación combinada (ffill y bfill):
+temperatura    0
+humedad        0
+precio         0
+ventas         0
+energia_kwh    0
+sensor_A       0
+sensor_B       0
+dtype: int64
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C:\Users\johan\AppData\Local\Temp\ipykernel_2988\156945638.py:7: FutureWarning:
+
+DataFrame.fillna with &#39;method&#39; is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+
+C:\Users\johan\AppData\Local\Temp\ipykernel_2988\156945638.py:9: FutureWarning:
+
+DataFrame.fillna with &#39;method&#39; is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>El análisis de los datos ha demostrado que el uso de una estrategia de imputación combinada, aplicando <strong>Forward Fill (<code class="docutils literal notranslate"><span class="pre">ffill</span></code>)</strong> y posteriormente <strong>Backward Fill (<code class="docutils literal notranslate"><span class="pre">bfill</span></code>)</strong>, ha sido completamente exitoso en la resolución del problema de valores nulos.</p></li>
+</ul>
+</section>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -2737,7 +3560,38 @@ La imputación hot-deck para <code class="docutils literal notranslate"><span cl
 </li>
 </ul>
 </li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#taller-2-series-de-tiempo">Taller 2 - Series de tiempo</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#taller-2-series-de-tiempo">Taller 2 - Series de tiempo</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exploracion-inicial-series-de-tiempo">Exploración inicial - Series de tiempo</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Primeras filas del dataset</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Clasificación de N.A</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#temperatura-y-humedad">1. Temperatura y Humedad</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#precio-y-ventas">2. Precio y Ventas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#energia-kwh-sensor-a-y-sensor-b">3. Energía_kWh, sensor_A y sensor_B</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metodos-de-imputacion-para-series-de-tiempo-investigacion">Metodos de imputación para series de tiempo - Investigación</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#imputacion-por-forward-fill-y-backward-fill">Imputación por Forward Fill y Backward Fill</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#forward-fill-o-locf">1. Forward Fill (o LOCF)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#backward-fill-o-nocb">2. Backward Fill (o NOCB)</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#imputacion-por-interpolacion">Imputación por Interpolación</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#interpolacion-lineal">1. Interpolación Lineal</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#otros-tipos-de-interpolacion">2. Otros tipos de Interpolación</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aplicacion-de-metodos-de-imputacion">Aplicación de metodos de imputación</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-los-resultados">Interpretación de los Resultados</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-la-imputacion-con-interpolacion-lineal">Interpretación de la Imputación con Interpolación Lineal</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion-general">Conclusión General</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 
   </nav></div>
